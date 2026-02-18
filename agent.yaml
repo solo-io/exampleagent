@@ -1,0 +1,8 @@
+agentName: exampleagent
+image: localhost:5001/exampleagent:latest
+language: python
+framework: adk
+modelProvider: gemini
+modelName: gemini-2.0-flash
+description: ""
+updatedAt: 2026-02-18T12:19:10.038596-05:00

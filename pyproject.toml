@@ -1,0 +1,9 @@
+[project]
+name = "exampleagent"
+version = "0.1"
+description = "exampleagent agent"
+readme = "README.md"
+dependencies = [
+  "google-adk>=1.8.0",
+]
+
