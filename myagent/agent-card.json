@@ -1,6 +1,6 @@
 {
-  "name": "exampleagent",
-  "description": "A exampleagent agent",
+  "name": "myagent",
+  "description": "A myagent agent",
   "url": "http://localhost:8080",
   "version": "0.0.1",
   "capabilities": {
@@ -10,10 +10,10 @@
   "defaultOutputModes": ["text"],
   "skills": [
     {
-      "id": "exampleagent",
-      "name": "exampleagent",
-      "description": "A exampleagent agent",
-      "tags": ["exampleagent"]
+      "id": "myagent",
+      "name": "myagent",
+      "description": "A myagent agent",
+      "tags": ["myagent"]
     }
   ]
 }

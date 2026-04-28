@@ -1,4 +1,4 @@
-# exampleagent Agent
+# myagent Agent
 
 This project was scaffolded with the AgentRegistry CLI. It gives you a working
 ADK Python agent wired for MCP tools and ready to publish through AgentRegistry.
@@ -6,9 +6,9 @@ ADK Python agent wired for MCP tools and ready to publish through AgentRegistry.
 ## Model configuration
 
 - Provider: **gemini**
-- Model: **gemini-2.0-flash**
+- Model: **gemini-2.5-flash**
 
-Update `exampleagent/agent.py` if you need to switch providers, add tools, or
+Update `myagent/agent.py` if you need to switch providers, add tools, or
 change the root instructions.
 
 ## Local iteration
@@ -18,7 +18,7 @@ change the root instructions.
 
    ```bash
    uv sync
-   uv run exampleagent
+   uv run myagent
    ```
 
 3. Use `arctl agent run .` to launch the local chat experience with docker
@@ -29,17 +29,21 @@ change the root instructions.
 1. Build (and optionally push) the container image:
 
    ```bash
-   arctl agent build . --push
+   arctl build . --push
    ```
 
 2. Publish the agent so the registry can serve it to clients:
 
    ```bash
-   arctl agent publish .
+   arctl apply -f agent.yaml
    ```
 
 3. Share the resulting agent link or deploy it to your runtime of choice.
 
-Need MCP servers? Use `arctl agent add-mcp` to append entries to `agent.yaml`
-and re-run the build once you're happy with the configuration.
+Need MCP servers? Edit `agent.yaml` manually to append MCP entries under
+`spec.mcpServers`, then re-apply once you're happy with the configuration:
+
+```bash
+arctl apply -f agent.yaml
+```
 
