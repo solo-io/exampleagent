@@ -1,9 +1,9 @@
 [project]
-name = "exampleagent"
+name = "myagent"
 version = "0.1"
-description = "exampleagent agent"
+description = "myagent agent"
 readme = "README.md"
 dependencies = [
-  "google-adk>=1.8.0",
+  "google-adk==1.25.1",
 ]
-
+requires-python = ">=3.13"

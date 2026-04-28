@@ -5,10 +5,11 @@ from google.adk import Agent
 from google.adk.tools.tool_context import ToolContext
 
 from .mcp_tools import get_mcp_tools
+from .prompts_loader import build_instruction
 
 # Initialize OpenTelemetry
 # Set service name from environment variable for OpenTelemetry
-os.environ.setdefault('OTEL_SERVICE_NAME', 'exampleagent')
+os.environ.setdefault('OTEL_SERVICE_NAME', 'myagent')
 
 from google.adk.telemetry.setup import maybe_set_otel_providers
 maybe_set_otel_providers()
@@ -41,19 +42,17 @@ async def check_prime(nums: list[int]) -> str:
     return "No prime numbers found." if not primes else f"{', '.join(str(num) for num in primes)} are prime numbers."
 
 
-
 def create_model():
     """Use a Gemini model."""
-    return "gemini-2.0-flash"
-
+    return "gemini-2.5-flash"
 
 
 mcp_tools = get_mcp_tools()
 root_agent = Agent(
     model=create_model(),
-    name="exampleagent_agent",
-    description="exampleagent agent.",
-    instruction="""
+    name="myagent_agent",
+    description="myagent agent.",
+    instruction=build_instruction("""
 You roll dice and answer questions about the outcome of the dice rolls.
 You can roll dice of different sizes.
 You can use multiple tools in parallel by calling functions in parallel (in one request and in one round).
@@ -71,7 +70,7 @@ You should always perform the previous 3 steps when asking for a roll and checki
 You should not rely on the previous history on prime results.
 
 
-    """,
+    """),
     tools=[
         roll_die,
         check_prime,
